@@ -16,7 +16,7 @@ import enrich_sponsors
 import fetch_trials
 import score_sponsors
 import sensitivity_check
-
+import export_public
 
 def run_step(number, title, step_function):
     """Print a clear header, then run one pipeline step."""
@@ -32,7 +32,8 @@ def main():
     run_step(2, "Build sponsor feature table", build_sponsor_table.main)
     run_step(3, "Add company size proxy", enrich_sponsors.main)
     run_step(4, "Score and rank sponsors", score_sponsors.main)
-    run_step(5, "Check ranking stability", sensitivity_check.main)
+    run_step(5, "Export public priority list", export_public.main)
+    run_step(6, "Check ranking stability", sensitivity_check.main)
 
     print("\nPipeline finished.")
 
